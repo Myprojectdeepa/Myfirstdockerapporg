@@ -10,5 +10,5 @@ jobs:
       - name: checkout the code
         uses: actions/checkout@v2
       - name: compile the code
-        run: mvn clean install --f pom.xml
+        run: mvnw clean install --f pom.xml
     
