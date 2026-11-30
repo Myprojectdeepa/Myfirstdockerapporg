@@ -8,7 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout the code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: compile the code
-        run: ./mvnw -f pom.xml clean install
+        run: |
+          chmod +x mvnw
+          ./mvnw -f pom.xml clean install
     
