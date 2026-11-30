@@ -1,1 +1,14 @@
-
+name: pipeline
+on:
+  push:
+    branches:
+      - main
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v2
+      - name: compile the code
+        run: mvn clean install --f pom.xml
+    
