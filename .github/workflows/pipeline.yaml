@@ -19,15 +19,4 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw -f pom.xml clean install
-      - name: using variables
-        run: |
-          echo ${{vars.hyd}}
-          echo ${{secrets.hello}}
-      - uses: docker/login-action@v3
-        with:
-          username: deepamahanandi
-          password: dckr_pat_4bGGekpo0tVZeNt1ALxF76jTd5s
-      - name: build the inage
-        run: |
-          docker build . -t deepamahanandi/testimage:${{github.sha}}
-          docker push deepamahanandi/testimage:${{github.sha}}
+    
