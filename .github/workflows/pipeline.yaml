@@ -19,4 +19,16 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw -f pom.xml clean install
-    
+      - name: upload the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-jar
+          path: target/*.jar
+      - name: trigger deploy repo
+        uses: peter-evens/repository-dispatch@v3
+        with:
+          token: ${{secrets.Deploy_Token}}
+          repository: Myprojectdeepa/Deploymentcicd
+          event-type: jar-built
+          clinet_payload: '{"run_id" : "github.run_id"}'
+          
