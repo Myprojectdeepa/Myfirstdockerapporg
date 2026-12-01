@@ -19,10 +19,6 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw -f pom.xml clean install
-  upload:
-    needs: [compile]
-    runs-on: ubuntu-latest
-    steps:
       - name: upload the artifacts
         uses: actions/upload-artifact@v4
         with:
