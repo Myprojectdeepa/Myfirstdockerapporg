@@ -28,10 +28,6 @@ jobs:
         with:
           name: jar-file
           path: target/*.jar
-  trigger:
-    needs: [upload]
-    runs-on: ubuntu-latest
-    steps:
       - name: repository dispatch
         uses: peter-evans/repository-dispatch@v3
         with:
