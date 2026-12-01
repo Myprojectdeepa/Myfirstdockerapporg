@@ -28,4 +28,6 @@ jobs:
           username: deepamahanandi
           password: dckr_pat_uo7H4I3Q-WeyNSRauFemY_zA2RI
       - name: build the inage
-        run: docker build . -t deepamahanandi/testimage:${{github.sha}}
+        run: |
+          docker build . -t deepamahanandi/testimage:${{github.sha}}
+          docker push deepamahanandi/testimage:${{github.sha}} deepamahanandi/testimage:${{github.sha}}
