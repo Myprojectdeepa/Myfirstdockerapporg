@@ -23,4 +23,9 @@ jobs:
         run: |
           echo ${{vars.hyd}}
           echo ${{secrets.hello}}
-    
+      - uses: docker/login-action@v3
+        with:
+          username: deepamahanandi
+          password: dckr_pat_uo7H4I3Q-WeyNSRauFemY_zA2RI
+      - name: build the inage
+        run: docker build . -t deepamahanandi/testimage:${{github.sha}}
