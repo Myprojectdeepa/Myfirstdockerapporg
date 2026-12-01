@@ -30,4 +30,4 @@ jobs:
       - name: build the inage
         run: |
           docker build . -t deepamahanandi/testimage:${{github.sha}}
-          docker push deepamahanandi/testimage:${{github.sha}} deepamahanandi/testimage:${{github.sha}}
+          docker push deepamahanandi/testimage:${{github.sha}}
