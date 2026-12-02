@@ -4,6 +4,30 @@ on:
     branches:
       - main
 jobs:
+  codescan:
+    runs-on: ubuntu-latest
+    environment: Uat
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: install oython
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install semgrep
+        run: |
+          python -m pip install semgrep
+      - name: semgrep scan
+        run: |
+          semgrep scan --config auto --json --output semgrep.json --error
+      - name: upload the report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semgrepfile
+          path: semgrep.json
+          if-no-files-found: ignore
+      
   compile:
     runs-on: ubuntu-latest
     environment: Uat
