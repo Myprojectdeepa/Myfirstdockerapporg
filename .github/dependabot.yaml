@@ -1,0 +1,9 @@
+version: 2
+updates:
+    - package-ecosystem: "docker"
+      directory: "/"
+      schedule: 'weekly'
+    - package-ecosystem: "maven"
+      directory: "/"
+      schedule: 'weekly'
+      
