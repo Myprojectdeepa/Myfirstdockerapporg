@@ -1,5 +1,14 @@
 name: docker build
 on:
   workflow_run:
-    workflows: [
+    workflows: [pipeline]
     types: completed
+jobs:
+  rund:
+    runs-on: ubuntu-latest
+    steps:
+     - name: checkout code
+       uses: actions/checkout@v4
+       with:
+         ref: ${{github.event.workflow_run.head_sha}}
+
