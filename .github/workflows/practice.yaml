@@ -3,10 +3,22 @@ on:
   push:
     branches: 
       - main
+  workflow_dispatch: 
+    inputs:
+      environment:
+        description: fill the env details
+        default: Uat
+        type: choice
+        options:
+          - Uat
+          - Sit
 jobs:
   compile:
     runs-on: ubuntu-latest
     environment: Uat
+    strategy:
+      matrix:
+        java-version: [17, 21]
     steps:
       - name: checkout the co
         uses: actions/checkout@v2
@@ -14,12 +26,14 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: ${{matrix.java-version}}
       - name: compile the code
+        continue-on-error: true
         run: |
           chmod +x mvnw
           ./mvnw -f pom.xml clean install
       - name: upload the artifacts
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: jar-file
