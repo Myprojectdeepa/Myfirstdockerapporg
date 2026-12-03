@@ -1,0 +1,26 @@
+name: codequality
+on:
+  push:
+    branches: 
+     - main
+permissions: 
+  contents: read
+  security-events: write
+
+jobs:
+  codequality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: setup codeql
+        uses: github/codeql-action/init@v3
+        with:
+          languages: java
+      - name: mvn
+        run: |
+          chmod +x mvnw
+          ./mvnw -f pom.xml clean install
+      - name: scan code
+        uses: github/codeql-action/analyze@v3
+  
