@@ -1,1 +1,18 @@
+name: downloadjava
+description: my first action yaml
+inputs:
+  java-version: 
+    default: 21
+    required: true
+runs:
+# For more on composite actions, see:
+  # https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action
+  using: composite
+  steps:
+    - name: download java
+      uses: actions/checkout@v4
+      with:
+        distribution: temurin
+        java-version: ${{inputs.java-version}}
+  
 
