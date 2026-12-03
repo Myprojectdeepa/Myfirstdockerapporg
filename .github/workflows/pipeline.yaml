@@ -30,7 +30,6 @@ jobs:
       
   compile:
     runs-on: ubuntu-latest
-    environment: Uat
     steps:
       - name: checkout the code
         uses: actions/checkout@v2
