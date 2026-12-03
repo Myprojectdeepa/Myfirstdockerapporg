@@ -1,1 +1,5 @@
-
+name: docker build
+on:
+  workflow_run:
+    workflows: [
+    types: completed
