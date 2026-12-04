@@ -1,0 +1,13 @@
+name: release
+on:
+  release: 
+    types: [published]
+jobs:
+  compile:
+    runs-on:
+      - ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+        with:
+          ref: ${{github.event.release.tag_name}}
