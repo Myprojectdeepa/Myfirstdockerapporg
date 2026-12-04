@@ -85,7 +85,7 @@ jobs:
       - name: trigger deploy repo
         uses: peter-evans/repository-dispatch@v3
         with:
-          token: ${{steps.app-token.outputs.token}}
+          token: ${{secrets.DEPLOY_TOKEN}}
           repository: Myprojectdeepa/Deploymentcicd
           event-type: jar-built
           client-payload: '{"run_id" : "${{github.run_id}}"}'
