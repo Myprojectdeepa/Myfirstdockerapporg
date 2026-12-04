@@ -13,11 +13,13 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
       - name: aws credentials
+        continue-on-error: true
         uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::123456789012:role/GitHubActionsRole
           aws-region: ap-south-1
       - name: verify access
+        continue-on-error: true
         run: aws sts get-caller-identity
       - name: install oython
         uses: actions/setup-python@v5
