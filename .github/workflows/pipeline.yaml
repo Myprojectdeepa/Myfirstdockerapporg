@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - main
+permissions:  write-all
+  
 jobs:
   codescan:
     runs-on: ubuntu-latest
@@ -10,6 +12,13 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+      - name: aws credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/GitHubActionsRole
+          aws-region: ap-south-1
+      - name: verify access
+        run: aws sts get-caller-identity
       - name: install oython
         uses: actions/setup-python@v5
         with:
