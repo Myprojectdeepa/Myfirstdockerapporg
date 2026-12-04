@@ -73,10 +73,19 @@ jobs:
         with:
           name: java-jar
           path: target/*.jar
+      - name: github app
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{secrets.clientid}}
+          private-key: ${{secrets.key}}
+          owner: mahanandideepa
+          repositories: Deploymentcicd
+        
       - name: trigger deploy repo
         uses: peter-evans/repository-dispatch@v3
         with:
-          token: ${{secrets.DEPLOY_TOKEN}}
+          token: ${{steps.app-token.outputs.token}}
           repository: Myprojectdeepa/Deploymentcicd
           event-type: jar-built
           client-payload: '{"run_id" : "${{github.run_id}}"}'
